@@ -57,6 +57,13 @@ function renderCart() {
     `;
     tbody.appendChild(row);
 });
-document.getElementById("cart-subtotal").textContent = calculateCartTotal(amounts);
+ const subtotal = calculateCartTotal(amounts);
+  const discount = calculateDiscount(subtotal);
+  const finalPayable = calculateFinalPayable(subtotal);
+  document.getElementById("cart-subtotal").textContent = subtotal;
+  document.getElementById("discount-row").classList.remove("hidden");
+  document.getElementById("payable-row").classList.remove("hidden");
+  document.getElementById("cart-discount").textContent = discount;
+  document.getElementById("cart-final").textContent = finalPayable;
 }
 document.addEventListener("DOMContentLoaded", renderCart);
