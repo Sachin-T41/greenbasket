@@ -1,5 +1,5 @@
 {
-"name": "greenbasket-shopping-portal",
+"name": "greenbasket",
 "version": "1.0.0",
 "scripts": {
 "test": "node --test"
