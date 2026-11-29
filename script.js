@@ -1,1 +1,62 @@
-console.log("UI script initialized");
+ const CART_KEY = "greenbasket_cart";
+function getCart() {
+  return JSON.parse(localStorage.getItem(CART_KEY)) || [];
+}
+function saveCart(cart) {
+  localStorage.setItem(CART_KEY, JSON.stringify(cart));
+}
+function addToCart(id, name, price, qtyInputId) {
+  const quantity = Number(document.getElementById(qtyInputId).value);
+  if (!Number.isInteger(quantity) || quantity <= 0) {
+    alert("Please enter a positive whole number.");
+    return;
+  }
+  const cart = getCart();
+  const existing = cart.find(item => item.id === id);
+  if (existing) {
+    existing.quantity += quantity;
+  } else {
+    cart.push({ id, name, price, quantity });
+  }
+  saveCart(cart);
+  alert(`${name} added to cart!`);
+}
+function removeFromCart(id) {
+  saveCart(getCart().filter(item => item.id !== id));
+  renderCart();
+}
+function clearCart() {
+  localStorage.removeItem(CART_KEY);
+  renderCart();
+}
+function renderCart() {
+  const emptySection = document.getElementById("empty-cart-section");
+  const contentSection = document.getElementById("cart-content-section");
+  if (!emptySection || !contentSection) return;
+  const cart = getCart();
+  if (cart.length === 0) {
+    emptySection.classList.remove("hidden");
+    contentSection.classList.add("hidden");
+    return;
+  }
+  emptySection.classList.add("hidden");
+  contentSection.classList.remove("hidden");
+  const tbody = document.getElementById("cart-items-body");
+  tbody.innerHTML = "";
+  const amounts = [];
+  cart.forEach(item => {
+    const amount = calculateProductAmount(item.price, item.quantity);
+    amounts.push(amount);
+    const row = document.createElement("tr");
+    row.innerHTML = `
+      <td>${item.name}</td>
+      <td>${item.price}</td>
+      <td>${item.quantity}</td>
+      <td>${amount}</td>
+      <td><button class="btn-danger" onclick="removeFromCart(${item.id})">Remove</button></td>
+    `;
+    tbody.appendChild(row);
+});
+document.getElementById("cart-subtotal").textContent = calculateCartTotal(amounts);
+}
+document.addEventListener("DOMContentLoaded", renderCart);
