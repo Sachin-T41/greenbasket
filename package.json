@@ -1,7 +1,7 @@
 {
-"name": "greenbasket-shopping-portal",
-"version": "1.0.0",
-"scripts": {
-"test": "node -- test"
-}
+    "name": "greenbasket-shopping-portal",
+    "version": "1.0.0",
+    "scripts": {
+    "test":"node --test tests/*.spec.js"
+    }
 }
