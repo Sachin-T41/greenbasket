@@ -1,4 +1,4 @@
- name: GreenBasket CI/CD Pipeline
+name: GreenBasket CI/CD Pipeline
 on:
   push:
     branches: [main]
